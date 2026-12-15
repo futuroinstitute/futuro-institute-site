@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apply | Futuro Institute</title>
+<meta name="description" content="Apply for a founding cohort of a Futuro Institute Learning Expedition.">
+<link rel="canonical" href="https://futuroinstitute.com/apply">
+<meta property="og:title" content="Apply | Futuro Institute">
+<meta property="og:description" content="Apply for a founding cohort of a Futuro Institute Learning Expedition.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://futuroinstitute.com/apply">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/CG-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/PPNM-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<section class="dark"><div class="wrap"><header class="nav">
+<a class="brand" href="/" aria-label="Futuro Institute home"><svg class="" aria-hidden="true" viewBox="10 40 180 140" width="34" height="26"><path d="M34 140 A66 66 0 0 1 166 140" fill="none" stroke="#faf8f3" stroke-width="11"/><path d="M76 140 A24 24 0 0 1 124 140 Z" fill="#cdb27f"/><line x1="20" y1="146" x2="180" y2="146" stroke="#faf8f3" stroke-width="5" stroke-linecap="round"/></svg><span>FUTURO INSTITUTE</span></a>
+<nav class="links" aria-label="Main"><a href="/expeditions/">Expeditions</a><a href="/#how">How it works</a><a href="/organisations">For organisations</a><a href="/about">About</a></nav>
+<a class="btn" href="/apply">Apply</a><a class="menu" href="/expeditions/">Expeditions</a>
+</header></div>
+<div class="wrap pagehead"><p class="eyebrow">Founding cohorts, 2027</p><h1>Apply</h1>
+<p class="lead">Places are limited to 25 a cohort. Tell us a little about you and the problem you want to solve, and we will reply within a week.</p></div></section>
+<section class="sec"><div class="wrap">
+<form class="form" id="apply">
+<label>Full name<input name="name" required autocomplete="name"></label>
+<label>Work email<input name="email" type="email" required autocomplete="email"></label>
+<label>Role<input name="role" required autocomplete="organization-title"></label>
+<label>Organisation<input name="company" autocomplete="organization"></label>
+<label>I am applying<select name="kind" id="kind"><option value="individual">For myself</option><option value="organisation">For my team or organisation</option></select></label>
+<label>Expedition<select name="expedition" id="exp"><option value="">Not sure yet</option><option value="ai-foundations-for-hr-leaders-0-to-1">01 · AI Foundations for HR Leaders: 0 to 1</option><option value="shape">02 · SHAPE: The AI-Era CHRO Programme</option><option value="ai-ready-hr-business-partner">03 · AI-Ready HR Business Partner</option><option value="leading-the-ai-transformation-org-design-and-change">04 · Leading the AI Transformation: Org Design and Change</option><option value="brains">05 · BRAINS: AI-Powered Talent Acquisition Leadership</option><option value="ai-powered-recruiter-sourcing-to-offer">06 · AI-Powered Recruiter: Sourcing to Offer</option><option value="ai-assisted-behavioral-interviewing">07 · AI-Assisted Behavioral Interviewing</option><option value="assessment-design-in-the-ai-era">08 · Assessment Design in the AI Era</option><option value="hiring-like-a-startup-ai-hiring-for-founders">09 · Hiring Like a Startup: AI Hiring for Founders</option><option value="ai-powered-talent-management-and-succession">10 · AI-Powered Talent Management and Succession</option><option value="performance-management-in-the-ai-era">11 · Performance Management in the AI Era</option><option value="ai-first-learning-and-development">12 · AI-First Learning and Development</option><option value="total-rewards-in-the-ai-era">13 · Total Rewards in the AI Era</option><option value="skills-based-job-architecture-and-evaluation-with-ai">14 · Skills-Based Job Architecture and Evaluation with AI</option><option value="people-analytics-with-ai">15 · People Analytics with AI</option><option value="agentic-hr-operations-and-hr-technology">16 · Agentic HR Operations and HR Technology</option><option value="responsible-ai-ethics-and-esg-for-hr">17 · Responsible AI, Ethics and ESG for HR</option></select></label>
+<label>What do you want to be able to do after the expedition?<textarea name="goal"></textarea></label>
+<div><button class="btn dark" type="submit" style="border:0;cursor:pointer">Send application on WhatsApp</button></div>
+<p class="note">This opens WhatsApp with your answers filled in, ready to send to Avi Kohli at +65 9008 6727.</p>
+</form>
+</div></section>
+<script>
+(function(){var q=new URLSearchParams(location.search),s=document.getElementById('exp');var e=q.get('expedition');if(e&&s){s.value=e}
+if(q.get('type')==='organisation'){var t=document.getElementById('kind');if(t)t.value='organisation'}
+document.getElementById('apply').addEventListener('submit',function(ev){ev.preventDefault();var f=new FormData(ev.target);
+var m='Futuro Institute application%0A'+['name','email','role','company','kind','expedition','goal'].map(function(k){return k+': '+encodeURIComponent(f.get(k)||'')}).join('%0A');
+window.location.href='https://wa.me/6590086727?text='+m;});})();
+</script>
+<footer><div class="wrap">
+<a class="brand" href="/"><svg class="" aria-hidden="true" viewBox="10 40 180 140" width="28" height="22"><path d="M34 140 A66 66 0 0 1 166 140" fill="none" stroke="#faf8f3" stroke-width="11"/><path d="M76 140 A24 24 0 0 1 124 140 Z" fill="#cdb27f"/><line x1="20" y1="146" x2="180" y2="146" stroke="#faf8f3" stroke-width="5" stroke-linecap="round"/></svg><span>FUTURO INSTITUTE</span></a>
+<div class="tagf">Find your way forward</div>
+<div><a href="/expeditions/">Expeditions</a> · <a href="/organisations">For organisations</a> · <a href="/about">About</a> · <a href="/apply">Apply</a></div>
+</div></footer>
+</body></html>
