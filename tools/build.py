@@ -176,7 +176,7 @@ footer .brand span{font-size:19px}footer .tagf{font-family:CG,serif;font-style:i
 footer a{color:#b4b8b2}
 @media (max-width:900px){.links{display:none}.facts{grid-template-columns:repeat(2,1fr)}.steps,.rhythm{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){body{font-size:16px}.wrap{padding-left:20px;padding-right:20px}.sec{padding-top:64px;padding-bottom:64px}.nav .btn{display:none}.menu{display:inline-block;color:var(--paper);font-size:14px;border:1px solid #5d7a6d;padding:9px 14px;text-decoration:none}
-.brand{gap:11px}.brand span{font-size:15px;letter-spacing:.15em;white-space:nowrap}.nav{gap:12px}.brand svg{width:32px;height:25px}footer .brand span{font-size:17px}footer .brand svg{width:38px;height:30px}footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}.steps,.rhythm,.packs,.stats3{grid-template-columns:1fr !important}.week{grid-template-columns:44px 1fr}.week .l{grid-column:2}.has-ridges{padding-bottom:220px}.disc{width:160px;height:160px}.band{padding:28px}.cards{grid-template-columns:1fr}}
+.brand{gap:11px}.brand span{font-size:15px;letter-spacing:.15em;white-space:nowrap}.nav{gap:12px}.brand svg{width:32px;height:25px}footer .brand span{font-size:17px}footer .brand svg{width:38px;height:30px}footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}.steps,.rhythm,.packs,.stats3{grid-template-columns:1fr !important}.week{grid-template-columns:44px 1fr}.week .l{grid-column:2}.has-ridges{padding-bottom:280px}.disc{width:160px;height:160px}.band{padding:28px}.cards{grid-template-columns:1fr}}
 """
 
 def head(title, desc, path):
@@ -195,9 +195,12 @@ def head(title, desc, path):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/CG-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/PPNM-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 </head>
 <body>'''
+
+import hashlib
+CSS_V = hashlib.md5(CSS.encode()).hexdigest()[:8]
 
 def nav(active=''):
     def a(href, label, key):
