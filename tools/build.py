@@ -485,9 +485,9 @@ about = head("About | Futuro Institute", "Futuro Institute runs Learning Expedit
 </div></div></section>
 <section class="sec" style="overflow:hidden"><div class="wrap">
 {horizon_mark()}
-<div style="max-width:760px"><p class="eyebrow">Founder</p><h2>Avi Kohli</h2>
-<p class="lead">Avi founded Futuro Institute and the AI hiring company intalent.ai. He is the former Director of Global Talent at Boeing and former President of the NHRDN Singapore chapter, and has spent his career on how organisations find and grow talent.</p>
-<p class="lead">He leads the SHAPE, BRAINS and Hiring Like a Startup expeditions.</p></div>
+<div style="max-width:760px"><p class="eyebrow">Who we are</p><h2>Built by people who have done the work</h2>
+<p class="lead">Futuro Institute was founded by accomplished business and HR leaders with global experience, who have led talent, HR and transformation work in large global organisations and fast-growing companies.</p>
+<p class="lead">That experience shapes every expedition: practical, rooted in real work, and taught by practitioners rather than lecturers.</p></div>
 </div></section>
 ''' + FOOT
 write('/about.html', about)
