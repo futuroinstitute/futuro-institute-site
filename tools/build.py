@@ -31,6 +31,18 @@ def mark(stroke='#faf8f3', sun='#cdb27f', w=44, cls='', centred=False):
             f'<path d="M76 140 A24 24 0 0 1 124 140 Z" fill="{sun}"/>'
             f'<line x1="20" y1="146" x2="180" y2="146" stroke="{stroke}" stroke-width="5" stroke-linecap="round"/></svg>')
 
+def sunrise_panel():
+    rs = [ridge(*q, 0.45, 5) for q in R5][:3]
+    tones = ["#24443a", "#1a3329", "#0e1d16"]
+    P = lambda pts: "M" + " L".join(f"{x*350/210:.0f},{(y-160)*1.1+170:.0f}" for x, y in pts)
+    svg = '<svg class="sr-ridges" aria-hidden="true" viewBox="0 0 350 300" preserveAspectRatio="xMidYMax slice">'
+    svg += "".join(f'<path d="{P(pts)} L350,300 L0,300 Z" fill="{t}"/>' for pts, t in zip(rs, tones))
+    svg += f'<path d="{P(rs[0])}" fill="none" stroke="#b08d4f" stroke-width="1.5"/></svg>'
+    return f'<div class="sunrise">{svg}<div class="sr-mark">{mark(w=140)}</div></div>'
+
+def horizon_mark():
+    return f'<div class="hzn">{mark("#1e3b30", "#b08d4f", w=170)}</div>'
+
 TONES = ["#24443a", "#1f3c31", "#1a3329", "#142a21", "#0e1d16"]
 def ridges(sun=True, h=300):
     sx = 1440 / 210
@@ -121,7 +133,7 @@ p{margin:0 0 16px}.lead{font-size:19px;color:var(--body);max-width:640px}
 .ai em{font-family:CG,serif;font-style:normal;font-size:30px;line-height:1;color:var(--goldf);min-width:36px}
 .ai h3{font-size:24px;margin-bottom:6px}.ai p{font-size:15px;color:#c9cec8;margin:0}
 .founder{display:flex;gap:56px;align-items:center;flex-wrap:wrap}
-.disc{width:240px;height:240px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex:none}
+.sunrise{position:relative;width:400px;max-width:100%;aspect-ratio:7/6;background:var(--deep);overflow:hidden;flex:none}.sr-ridges{position:absolute;inset:0;width:100%;height:100%}.sr-mark{position:absolute;left:50%;top:22%;transform:translateX(-50%)}.sr-mark svg{display:block;width:140px;height:auto}.hzn{position:relative;margin-bottom:44px}.hzn svg{display:block;position:relative;z-index:1}.hzn:after{content:'';position:absolute;left:8px;right:calc((100% - 100vw) / 2);bottom:31px;border-top:4px solid var(--forest)}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .packs div{background:var(--forest);color:var(--paper);padding:28px}
 .packs b{display:block;font-family:CG,serif;font-weight:500;font-size:52px;line-height:1}
@@ -176,7 +188,7 @@ footer .brand span{font-size:19px}footer .tagf{font-family:CG,serif;font-style:i
 footer a{color:#b4b8b2}
 @media (max-width:900px){.links{display:none}.facts{grid-template-columns:repeat(2,1fr)}.steps,.rhythm{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){body{font-size:16px}.wrap{padding-left:20px;padding-right:20px}.sec{padding-top:64px;padding-bottom:64px}.nav .btn{display:none}.menu{display:inline-block;color:var(--paper);font-size:14px;border:1px solid #5d7a6d;padding:9px 14px;text-decoration:none}
-.brand{gap:11px}.brand span{font-size:15px;letter-spacing:.15em;white-space:nowrap}.nav{gap:12px}.brand svg{width:32px;height:25px}footer .brand span{font-size:17px}footer .brand svg{width:38px;height:30px}footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}.steps,.rhythm,.packs,.stats3{grid-template-columns:1fr !important}.week{grid-template-columns:44px 1fr}.week .l{grid-column:2}.has-ridges{padding-bottom:280px}.disc{width:160px;height:160px}.band{padding:28px}.cards{grid-template-columns:1fr}}
+.brand{gap:11px}.brand span{font-size:15px;letter-spacing:.15em;white-space:nowrap}.nav{gap:12px}.brand svg{width:32px;height:25px}footer .brand span{font-size:17px}footer .brand svg{width:38px;height:30px}footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}.steps,.rhythm,.packs,.stats3{grid-template-columns:1fr !important}.week{grid-template-columns:44px 1fr}.week .l{grid-column:2}.has-ridges{padding-bottom:280px}.sunrise{width:100%}.sr-mark svg{width:120px}.band{padding:28px}.cards{grid-template-columns:1fr}}
 """
 
 def head(title, desc, path):
@@ -283,7 +295,7 @@ home = head("Futuro Institute: The AI HR Academy", "Seventeen live online expedi
 <div class="ai" style="flex-grow:1.4">{ai_html}</div>
 </div></section>
 <section class="sec"><div class="wrap founder">
-<div class="disc">{mark(w=120, centred=True)}</div>
+{sunrise_panel()}
 <div style="flex:1 1 420px"><p class="eyebrow">Led by people who do the work</p><h2>Practitioners, not lecturers</h2>
 <p class="lead">Each expedition is led by a lead Learning Ranger and a co-Ranger who stay with the cohort every week, with CHROs, global HR heads and technology leaders joining as Trail Guides.</p>
 <p class="lead">Futuro Institute was founded by Avi Kohli, former Director of Global Talent at Boeing, former President of the NHRDN Singapore chapter, and founder of the AI hiring company intalent.ai.</p>
@@ -449,9 +461,9 @@ about = head("About | Futuro Institute", "Futuro Institute runs Learning Expedit
 <div><h3>The rising sun</h3><p>Enlightenment: the understanding that changes how you see your own work.</p></div>
 <div><h3>The arc</h3><p>Experience: doing the work, with guides beside you.</p></div>
 </div></div></section>
-<section class="sec"><div class="wrap founder">
-<div class="disc">{mark(w=120, centred=True)}</div>
-<div style="flex:1 1 420px"><p class="eyebrow">Founder</p><h2>Avi Kohli</h2>
+<section class="sec" style="overflow:hidden"><div class="wrap">
+{horizon_mark()}
+<div style="max-width:760px"><p class="eyebrow">Founder</p><h2>Avi Kohli</h2>
 <p class="lead">Avi founded Futuro Institute and the AI hiring company intalent.ai. He was Director of Global Talent at Boeing and President of the NHRDN Singapore chapter, and has spent his career on how organisations find and grow talent.</p>
 <p class="lead">He leads the SHAPE, BRAINS and Hiring Like a Startup expeditions.</p></div>
 </div></section>
