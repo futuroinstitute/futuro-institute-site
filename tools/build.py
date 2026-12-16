@@ -320,7 +320,7 @@ home = head("Futuro Institute: The AI HR Academy", "Seventeen live online expedi
 {sunrise_panel()}
 <div style="flex:1 1 420px"><p class="eyebrow">Led by people who do the work</p><h2>Practitioners, not lecturers</h2>
 <p class="lead">Each expedition is led by a lead Learning Ranger and a co-Ranger who stay with the cohort every week, with CHROs, global HR heads and technology leaders joining as Trail Guides.</p>
-<p class="lead">Futuro Institute was founded by Avi Kohli, former Director of Global Talent at Boeing, former President of the NHRDN Singapore chapter, and founder of the AI hiring company intalent.ai.</p>
+<p class="lead">Futuro Institute was founded by business and HR leaders who have led talent and transformation work in global companies.</p>
 <a href="/about">More about Futuro Institute</a></div>
 </div></section>
 <section class="sec tint"><div class="wrap two" style="align-items:flex-start">
@@ -388,7 +388,7 @@ for e in E:
         trail_html = f'''<section class="sec"><div class="wrap"><div class="trail"><div><p class="eyebrow">Part of the {tn}</p>
 <h3>{" + ".join(SHORT[i] for i in ids)}</h3><p class="note" style="margin:0">Take all three for 15% less.</p></div>
 <a class="btn outline" href="/organisations#trails">See the Trails</a></div></div></section>'''
-    led = f'<p class="lead" style="margin-top:8px">Led by {lead}, founder of Futuro Institute.</p>' if lead else ''
+    led = ''
     pg = head(f"{html.unescape(title)} | Futuro Institute", html.unescape(summ), f"/expeditions/{SLUG[num]}") + f'''
 <section class="dark">{nav("map")}
 <div class="wrap pagehead"><a class="back" href="/expeditions/">← All expeditions</a>
@@ -515,7 +515,7 @@ ap = head("Apply | Futuro Institute", "Apply for a founding cohort of a Futuro I
 <label>Expedition<select name="expedition" id="exp"><option value="">Not sure yet</option>{opts}</select></label>
 <label>What do you want to be able to do after the expedition?<textarea name="goal"></textarea></label>
 <div><button class="btn dark" type="submit" style="border:0;cursor:pointer">Send application on WhatsApp</button></div>
-<p class="note">This opens WhatsApp with your answers filled in, ready to send to Avi Kohli at +65 9008 6727.</p>
+<p class="note">This opens WhatsApp with your answers filled in, ready to send to the Futuro Institute team.</p>
 </form>
 </div></section>
 {applyjs}
