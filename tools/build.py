@@ -464,7 +464,7 @@ about = head("About | Futuro Institute", "Futuro Institute runs Learning Expedit
 <section class="sec" style="overflow:hidden"><div class="wrap">
 {horizon_mark()}
 <div style="max-width:760px"><p class="eyebrow">Founder</p><h2>Avi Kohli</h2>
-<p class="lead">Avi founded Futuro Institute and the AI hiring company intalent.ai. He was Director of Global Talent at Boeing and President of the NHRDN Singapore chapter, and has spent his career on how organisations find and grow talent.</p>
+<p class="lead">Avi founded Futuro Institute and the AI hiring company intalent.ai. He is the former Director of Global Talent at Boeing and former President of the NHRDN Singapore chapter, and has spent his career on how organisations find and grow talent.</p>
 <p class="lead">He leads the SHAPE, BRAINS and Hiring Like a Startup expeditions.</p></div>
 </div></section>
 ''' + FOOT
