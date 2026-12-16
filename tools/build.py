@@ -23,9 +23,10 @@ for e in E:
     s = slugify(e[2].split(':')[0]) if e[0] in (2, 5) else slugify(e[2])
     SLUG[e[0]] = s[:60].rstrip('-')
 
-def mark(stroke='#faf8f3', sun='#cdb27f', w=34, cls=''):
-    h = round(w * 140 / 180)
-    return (f'<svg class="{cls}" aria-hidden="true" viewBox="10 40 180 140" width="{w}" height="{h}">'
+def mark(stroke='#faf8f3', sun='#cdb27f', w=44, cls='', centred=False):
+    vb, vh = ("10 40 180 212", 212) if centred else ("10 40 180 140", 140)
+    h = round(w * vh / 180)
+    return (f'<svg class="{cls}" aria-hidden="true" viewBox="{vb}" width="{w}" height="{h}">'
             f'<path d="M34 140 A66 66 0 0 1 166 140" fill="none" stroke="{stroke}" stroke-width="11"/>'
             f'<path d="M76 140 A24 24 0 0 1 124 140 Z" fill="{sun}"/>'
             f'<line x1="20" y1="146" x2="180" y2="146" stroke="{stroke}" stroke-width="5" stroke-linecap="round"/></svg>')
@@ -86,8 +87,8 @@ p{margin:0 0 16px}.lead{font-size:19px;color:var(--body);max-width:640px}
 .dark{background:var(--deep);color:var(--paper);position:relative;overflow:hidden}
 .nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0}
 .brand{display:flex;align-items:center;gap:14px;color:var(--paper);text-decoration:none}
-.brand span{font-family:CG,serif;font-weight:500;font-size:17px;letter-spacing:.38em}
-.brand:hover{color:var(--goldf)}
+.brand span{font-family:CG,serif;font-weight:500;font-size:20px;letter-spacing:.36em}
+.brand:hover{color:var(--goldf)}.brand svg{flex:none}
 .links{display:flex;gap:30px;font-size:14px}
 .links a{color:var(--paper);text-decoration:none}.links a:hover,.links a[aria-current]{color:var(--goldf)}
 .nav .btn{padding:12px 20px;font-size:14px;border-color:var(--goldf);color:var(--paper)}
@@ -169,13 +170,13 @@ p{margin:0 0 16px}.lead{font-size:19px;color:var(--body);max-width:640px}
 .form textarea{min-height:120px}
 .note{font-size:14px;color:var(--muted)}
 /* footer */
-footer{background:var(--deep);color:#b4b8b2;font-size:13px}
-footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-footer .brand span{font-size:15px}footer .tagf{font-family:CG,serif;font-style:italic;font-size:18px;color:var(--goldf)}
+footer{background:var(--deep);color:#b4b8b2;font-size:15px}
+footer .wrap{padding-top:64px;padding-bottom:64px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer .brand span{font-size:19px}footer .tagf{font-family:CG,serif;font-style:italic;font-size:23px;color:var(--goldf)}
 footer a{color:#b4b8b2}
 @media (max-width:900px){.links{display:none}.facts{grid-template-columns:repeat(2,1fr)}.steps,.rhythm{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:620px){body{font-size:16px}.wrap{padding:0 20px}.sec{padding:64px 0}.nav .btn{display:none}.menu{display:inline-block;color:var(--paper);font-size:14px;border:1px solid #5d7a6d;padding:9px 14px;text-decoration:none}
-.brand span{font-size:13px;letter-spacing:.22em;white-space:nowrap}.brand svg{width:28px;height:22px}.steps,.rhythm,.packs,.stats3{grid-template-columns:1fr !important}.week{grid-template-columns:44px 1fr}.week .l{grid-column:2}.has-ridges{padding-bottom:220px}.disc{width:160px;height:160px}.band{padding:28px}.cards{grid-template-columns:1fr}}
+@media (max-width:620px){body{font-size:16px}.wrap{padding-left:20px;padding-right:20px}.sec{padding-top:64px;padding-bottom:64px}.nav .btn{display:none}.menu{display:inline-block;color:var(--paper);font-size:14px;border:1px solid #5d7a6d;padding:9px 14px;text-decoration:none}
+.brand{gap:11px}.brand span{font-size:15px;letter-spacing:.15em;white-space:nowrap}.nav{gap:12px}.brand svg{width:32px;height:25px}footer .brand span{font-size:17px}footer .brand svg{width:38px;height:30px}footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}.steps,.rhythm,.packs,.stats3{grid-template-columns:1fr !important}.week{grid-template-columns:44px 1fr}.week .l{grid-column:2}.has-ridges{padding-bottom:220px}.disc{width:160px;height:160px}.band{padding:28px}.cards{grid-template-columns:1fr}}
 """
 
 def head(title, desc, path):
@@ -209,7 +210,7 @@ def nav(active=''):
 </header></div>'''
 
 FOOT = f'''<footer><div class="wrap">
-<a class="brand" href="/">{mark(w=28)}<span>FUTURO INSTITUTE</span></a>
+<a class="brand" href="/">{mark(w=40)}<span>FUTURO INSTITUTE</span></a>
 <div class="tagf">Find your way forward</div>
 <div><a href="/expeditions/">Expeditions</a> · <a href="/organisations">For organisations</a> · <a href="/about">About</a> · <a href="/apply">Apply</a></div>
 </div></footer>
@@ -279,7 +280,7 @@ home = head("Futuro Institute: The AI HR Academy", "Seventeen live online expedi
 <div class="ai" style="flex-grow:1.4">{ai_html}</div>
 </div></section>
 <section class="sec"><div class="wrap founder">
-<div class="disc">{mark(w=120)}</div>
+<div class="disc">{mark(w=120, centred=True)}</div>
 <div style="flex:1 1 420px"><p class="eyebrow">Led by people who do the work</p><h2>Practitioners, not lecturers</h2>
 <p class="lead">Each expedition is led by a lead Learning Ranger and a co-Ranger who stay with the cohort every week, with CHROs, global HR heads and technology leaders joining as Trail Guides.</p>
 <p class="lead">Futuro Institute was founded by Avi Kohli, former Director of Global Talent at Boeing, former President of the NHRDN Singapore chapter, and founder of the AI hiring company intalent.ai.</p>
@@ -446,7 +447,7 @@ about = head("About | Futuro Institute", "Futuro Institute runs Learning Expedit
 <div><h3>The arc</h3><p>Experience: doing the work, with guides beside you.</p></div>
 </div></div></section>
 <section class="sec"><div class="wrap founder">
-<div class="disc">{mark(w=120)}</div>
+<div class="disc">{mark(w=120, centred=True)}</div>
 <div style="flex:1 1 420px"><p class="eyebrow">Founder</p><h2>Avi Kohli</h2>
 <p class="lead">Avi founded Futuro Institute and the AI hiring company intalent.ai. He was Director of Global Talent at Boeing and President of the NHRDN Singapore chapter, and has spent his career on how organisations find and grow talent.</p>
 <p class="lead">He leads the SHAPE, BRAINS and Hiring Like a Startup expeditions.</p></div>
