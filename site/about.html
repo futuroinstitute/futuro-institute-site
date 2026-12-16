@@ -13,14 +13,18 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/CG-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/PPNM-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=080350df">
+<link rel="stylesheet" href="/assets/style.css?v=8f663165">
 </head>
 <body>
 <section class="dark"><div class="wrap"><header class="nav">
 <a class="brand" href="/" aria-label="Futuro Institute home"><svg class="" aria-hidden="true" viewBox="10 40 180 140" width="44" height="34"><path d="M34 140 A66 66 0 0 1 166 140" fill="none" stroke="#faf8f3" stroke-width="11"/><path d="M76 140 A24 24 0 0 1 124 140 Z" fill="#cdb27f"/><line x1="20" y1="146" x2="180" y2="146" stroke="#faf8f3" stroke-width="5" stroke-linecap="round"/></svg><span>FUTURO INSTITUTE</span></a>
 <nav class="links" aria-label="Main"><a href="/expeditions/">Expeditions</a><a href="/#how">How it works</a><a href="/organisations">For organisations</a><a href="/about" aria-current="page">About</a></nav>
-<a class="btn" href="/apply">Apply</a><a class="menu" href="/expeditions/">Expeditions</a>
+<a class="btn" href="/apply">Apply</a><button class="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
 </header></div>
+<div class="mpanel" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+<div class="mtop"><a class="brand" href="/"><svg class="" aria-hidden="true" viewBox="10 40 180 140" width="32" height="25"><path d="M34 140 A66 66 0 0 1 166 140" fill="none" stroke="#faf8f3" stroke-width="11"/><path d="M76 140 A24 24 0 0 1 124 140 Z" fill="#cdb27f"/><line x1="20" y1="146" x2="180" y2="146" stroke="#faf8f3" stroke-width="5" stroke-linecap="round"/></svg><span>FUTURO INSTITUTE</span></a><button class="mclose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button></div>
+<nav class="mlinks" aria-label="Main"><a href="/">Home</a><a href="/expeditions/">Expeditions</a><a href="/#how">How it works</a><a href="/organisations">For organisations</a><a href="/about">About</a></nav>
+<a class="btn gold mapply" href="/apply">Apply for a founding cohort</a><p class="mtag">Find your way forward</p></div>
 <div class="wrap pagehead"><p class="eyebrow">About</p><h1>Find your way forward</h1>
 <p class="lead">Futuro Institute runs Learning Expeditions: live, practical programmes that help HR and talent leaders lead their organisations into the AI era.</p></div></section>
 <section class="sec"><div class="wrap two">
@@ -46,4 +50,9 @@
 <div class="tagf">Find your way forward</div>
 <div><a href="/expeditions/">Expeditions</a> · <a href="/organisations">For organisations</a> · <a href="/about">About</a> · <a href="/apply">Apply</a></div>
 </div></footer>
+<script>(function(){var b=document.querySelector('.menu'),p=document.getElementById('mnav');if(!b||!p)return;var c=p.querySelector('.mclose');
+function o(){p.hidden=false;b.setAttribute('aria-expanded','true');document.body.classList.add('mopen');c.focus()}
+function x(){p.hidden=true;b.setAttribute('aria-expanded','false');document.body.classList.remove('mopen');b.focus()}
+b.addEventListener('click',o);c.addEventListener('click',x);p.addEventListener('click',function(e){if(e.target.closest('a'))x()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)x()})})();</script>
 </body></html>

@@ -116,7 +116,7 @@ p{margin:0 0 16px}.lead{font-size:19px;color:var(--body);max-width:640px}
 .links{display:flex;gap:30px;font-size:14px}
 .links a{color:var(--paper);text-decoration:none}.links a:hover,.links a[aria-current]{color:var(--goldf)}
 .nav .btn{padding:12px 20px;font-size:14px;border-color:var(--goldf);color:var(--paper)}
-.menu{display:none}
+.menu{display:none;background:none;font-family:inherit;cursor:pointer}.mpanel{position:fixed;inset:0;z-index:50;background:var(--deep);color:var(--paper);padding:26px 20px 40px;flex-direction:column;overflow-y:auto}.mpanel:not([hidden]){display:flex}.mtop{display:flex;justify-content:space-between;align-items:center}.mclose{background:none;border:1px solid #5d7a6d;color:var(--paper);width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer}.mlinks{display:flex;flex-direction:column;margin-top:48px;border-top:1px solid #2f4a3f}.mlinks a{font-family:CG,serif;font-size:32px;line-height:1.2;color:var(--paper);text-decoration:none;padding:16px 0;border-bottom:1px solid #2f4a3f}.mlinks a[aria-current]{color:var(--goldf)}.mapply{margin-top:36px;text-align:center}.mtag{font-family:CG,serif;font-style:italic;font-size:20px;color:var(--goldf);margin-top:auto;padding-top:40px}body.mopen{overflow:hidden}
 .hero{position:relative;z-index:2;padding:64px 0 0}
 .hero h1{margin:20px 0 26px;max-width:820px}
 .tag{font-family:CG,serif;font-style:italic;font-size:22px;color:var(--goldf);margin-top:40px}
@@ -233,14 +233,23 @@ def nav(active=''):
     return f'''<div class="wrap"><header class="nav">
 <a class="brand" href="/" aria-label="Futuro Institute home">{mark()}<span>FUTURO INSTITUTE</span></a>
 <nav class="links" aria-label="Main">{a("/expeditions/","Expeditions","map")}{a("/#how","How it works","how")}{a("/organisations","For organisations","org")}{a("/about","About","about")}</nav>
-<a class="btn" href="/apply">Apply</a><a class="menu" href="/expeditions/">Expeditions</a>
-</header></div>'''
+<a class="btn" href="/apply">Apply</a><button class="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+</header></div>
+<div class="mpanel" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+<div class="mtop"><a class="brand" href="/">{mark(w=32)}<span>FUTURO INSTITUTE</span></a><button class="mclose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button></div>
+<nav class="mlinks" aria-label="Main"><a href="/">Home</a><a href="/expeditions/">Expeditions</a><a href="/#how">How it works</a><a href="/organisations">For organisations</a><a href="/about">About</a></nav>
+<a class="btn gold mapply" href="/apply">Apply for a founding cohort</a><p class="mtag">Find your way forward</p></div>'''
 
 FOOT = f'''<footer><div class="wrap">
 <a class="brand" href="/">{mark(w=40)}<span>FUTURO INSTITUTE</span></a>
 <div class="tagf">Find your way forward</div>
 <div><a href="/expeditions/">Expeditions</a> · <a href="/organisations">For organisations</a> · <a href="/about">About</a> · <a href="/apply">Apply</a></div>
 </div></footer>
+<script>(function(){{var b=document.querySelector('.menu'),p=document.getElementById('mnav');if(!b||!p)return;var c=p.querySelector('.mclose');
+function o(){{p.hidden=false;b.setAttribute('aria-expanded','true');document.body.classList.add('mopen');c.focus()}}
+function x(){{p.hidden=true;b.setAttribute('aria-expanded','false');document.body.classList.remove('mopen');b.focus()}}
+b.addEventListener('click',o);c.addEventListener('click',x);p.addEventListener('click',function(e){{if(e.target.closest('a'))x()}});
+document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!p.hidden)x()}})}})();</script>
 </body></html>'''
 
 def write(path, s):
