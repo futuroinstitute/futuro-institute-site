@@ -197,7 +197,7 @@ p{margin:0 0 16px}.lead{font-size:19px;color:var(--body);max-width:640px}
 footer{background:var(--deep);color:#b4b8b2;font-size:15px}
 footer .wrap{padding-top:64px;padding-bottom:64px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 footer .brand span{font-size:19px}footer .tagf{font-family:CG,serif;font-style:italic;font-size:23px;color:var(--goldf)}
-footer a{color:#b4b8b2}
+.citiesband{text-align:center;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:40px 0}.cityrow{font-family:CG,serif;font-size:32px;color:var(--ink);margin:0;line-height:1.35}.cityrow span,.cities span{white-space:nowrap}.cityrow i{color:var(--gold);font-style:normal;padding:0 4px 0 12px}.cityrow,.cities{text-wrap:balance}@media (max-width:620px){.cityrow{font-size:25px}}footer a{color:#b4b8b2}.cities{flex-basis:100%;border-top:1px solid #2f4a3f;padding-top:26px;font-size:11.5px;letter-spacing:.26em;color:#8f9a92}
 @media (max-width:900px){.links{display:none}.facts{grid-template-columns:repeat(2,1fr)}.steps,.rhythm{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){body{font-size:16px}.wrap{padding-left:20px;padding-right:20px}.sec{padding-top:64px;padding-bottom:64px}.nav .btn{display:none}.menu{display:inline-block;color:var(--paper);font-size:14px;border:1px solid #5d7a6d;padding:9px 14px;text-decoration:none}
 .brand{gap:11px}.brand span{font-size:17px;letter-spacing:.15em;white-space:nowrap}.nav{gap:12px}.brand svg{width:38px;height:30px}footer .brand span{font-size:17px}footer .brand svg{width:38px;height:30px}footer .wrap{flex-direction:column;align-items:flex-start;gap:18px}.steps,.rhythm,.packs,.stats3{grid-template-columns:1fr !important}.week{grid-template-columns:44px 1fr}.week .l{grid-column:2}.has-ridges{padding-bottom:calc(72.4vw - 60px)}.ridges-d{display:none}.ridges-m{display:block}.sunrise{width:100%}.sr-mark svg{width:120px}.band{padding:28px}.cards{grid-template-columns:1fr}}
@@ -245,6 +245,7 @@ FOOT = f'''<footer><div class="wrap">
 <a class="brand" href="/">{mark(w=40)}<span>FUTURO INSTITUTE</span></a>
 <div class="tagf">Find your way forward</div>
 <div><a href="/expeditions/">Expeditions</a> · <a href="/organisations">For organisations</a> · <a href="/about">About</a> · <a href="/apply">Apply</a></div>
+<div class="cities"><span>NEW YORK ·</span> <span>AMSTERDAM ·</span> <span>DUBAI ·</span> <span>NEW DELHI ·</span> <span>SINGAPORE ·</span> <span>MELBOURNE</span></div>
 </div></footer>
 <script>(function(){{var b=document.querySelector('.menu'),p=document.getElementById('mnav');if(!b||!p)return;var c=p.querySelector('.mclose');
 function o(){{p.hidden=false;b.setAttribute('aria-expanded','true');document.body.classList.add('mopen');c.focus()}}
@@ -441,6 +442,9 @@ org = head("For organisations | Futuro Institute", "Company credit packs for Fut
 <p class="lead">Credits are valid for 12 months on any of the 17 expeditions. Your people apply as usual and join cohorts with leaders from other organisations.</p>
 <div class="packs" style="margin-top:40px"><div><b>10</b><small>seats</small><p>A team or a pilot group</p></div><div><b>20</b><small>seats</small><p>A function, such as TA or HR business partnering</p></div><div><b>40</b><small>seats</small><p>An HR-wide AI capability programme</p></div></div>
 </div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="citiesband">
+<p class="cityrow"><span>New York<i>·</i></span> <span>Amsterdam<i>·</i></span> <span>Dubai<i>·</i></span> <span>New Delhi<i>·</i></span> <span>Singapore<i>·</i></span> <span>Melbourne</span></p>
+</div></div></section>
 <section class="sec tint"><div class="wrap">
 <p class="eyebrow">Individual places</p><h2>Prices per expedition</h2>
 <div class="stats stats3" style="border-top:1px solid var(--gold);margin-top:24px">
